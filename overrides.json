@@ -33,6 +33,12 @@
         "zh": "办公与文档"
       }
     },
+    "models": {
+      "title": {
+        "en": "Models & Providers",
+        "zh": "模型与接入"
+      }
+    },
     "ui": {
       "title": {
         "en": "Design & Themes",
@@ -140,6 +146,10 @@
     "dsh-islands-ui": {
       "category": "ui",
       "labels": ["curated", "verified", "dsh-0.2"]
+    },
+    "dsh-codex-subscription": {
+      "category": "models",
+      "labels": ["curated", "dsh-0.2"]
     }
   }
 }

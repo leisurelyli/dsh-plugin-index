@@ -36,6 +36,9 @@ dsh-ego-browser
 dsh-univer-office
 @huoweifang/dsh-mindmap
 
+# Models & Providers / 模型与接入
+dsh-codex-subscription
+
 # Design & Themes / 设计与主题
 dsh-design-studio
 dsh-claude-style

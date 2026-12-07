@@ -9,7 +9,7 @@ import {
   MAX_INLINE_ICON_BYTES,
   parseMarketIndex,
 } from '../scripts/lib/format1.mjs'
-import { deriveDshRange, isExactSemver, isValidRange, rcompareSemver, satisfiesRange } from '../scripts/lib/semver.mjs'
+import { deriveDshRange, isExactSemver, isValidRange, parseSemver, rcompareSemver, satisfiesRange } from '../scripts/lib/semver.mjs'
 import { createStaticServer } from '../scripts/serve.mjs'
 import {
   encodeOssKey,
@@ -83,18 +83,23 @@ describe('Generated site/index.json (DSH Format 1)', () => {
         }
       }
 
-      // Latest version should be compatible with DSH 0.2.2-rc.4
-      const latest = vp.versions[0]
-      if (latest.engines.dsh) {
-        assert.ok(
-          satisfiesRange('0.2.2-rc.4', latest.engines.dsh),
-          `${p.name}@${latest.version} (${latest.engines.dsh}) must be compatible with DSH 0.2.2-rc.4`,
-        )
-      }
+      // Mirror DSH listingOf(): resolve default installable version for DSH 0.2.2-rc.4.
+      // Prefers the highest compatible stable release when any stable release exists, so
+      // future-DSH prereleases (e.g. 0.34.0-alpha.3 for DSH 0.2.3) do not falsely fail CI.
+      const targetDsh = '0.2.2-rc.4'
+      const compatible = vp.versions.filter((v) => !v.engines.dsh || satisfiesRange(targetDsh, v.engines.dsh))
+      const hasStable = vp.versions.some((v) => parseSemver(v.version).prerelease.length === 0)
+      const defaultVersion = compatible.find((v) => !hasStable || parseSemver(v.version).prerelease.length === 0)
+      assert.ok(
+        defaultVersion,
+        `${p.name} must have a ${hasStable ? 'stable ' : ''}version compatible with DSH ${targetDsh} (top is ${vp.versions[0].version}: ${vp.versions[0].engines.dsh ?? 'any'})`,
+      )
 
-      // Install target builds cleanly
-      const target = marketInstallTarget(vp.name, latest)
-      assert.equal(target.spec, `${vp.name}@${latest.version}`)
+      // Install targets build cleanly for both top and default compatible versions
+      for (const candidate of new Set([vp.versions[0], defaultVersion])) {
+        const target = marketInstallTarget(vp.name, candidate)
+        assert.equal(target.spec, `${vp.name}@${candidate.version}`)
+      }
     }
   })
 
