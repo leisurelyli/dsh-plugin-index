@@ -38,6 +38,7 @@ dsh-univer-office
 
 # Models & Providers / 模型与接入
 dsh-codex-subscription
+dsh-agy-link
 
 # Design & Themes / 设计与主题
 dsh-design-studio

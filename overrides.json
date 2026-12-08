@@ -150,6 +150,14 @@
     "dsh-codex-subscription": {
       "category": "models",
       "labels": ["curated", "dsh-0.2"]
+    },
+    "dsh-agy-link": {
+      "category": "models",
+      "labels": ["curated", "dsh-0.2"],
+      "description": {
+        "en": "Stream Gemini / Claude / GPT-OSS subscriptions from Google Antigravity (agy CLI) into DSH — multi-account pool, live quota dashboards, thinking, tool activity and in-GUI Google OAuth. Requires local agy >= 1.5 CLI and network access to Google.",
+        "zh": "把 Google Antigravity（agy CLI）的 Gemini / Claude / GPT-OSS 订阅接入 DSH：多账号池、实时额度大盘、思考流、工具活动与 GUI 内 Google 登录。需本机安装 agy >= 1.5 及海外网络/代理。"
+      }
     }
   }
 }
